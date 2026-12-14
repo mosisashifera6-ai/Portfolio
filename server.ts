@@ -204,6 +204,14 @@ async function startServer() {
   app.post('/api/contact', handleContactSubmission);
 
   if (!IS_PROD) {
+    app.get('/mosisa-shifera-portfolio.zip', (_req, res) => {
+      const zipPath = '/tmp/mosisa-shifera-portfolio.zip';
+      if (!fs.existsSync(zipPath)) {
+        return res.status(404).send('Archive not prepared.');
+      }
+      return res.download(zipPath, 'mosisa-shifera-portfolio.zip');
+    });
+
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
