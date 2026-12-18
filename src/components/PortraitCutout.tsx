@@ -4,6 +4,8 @@ interface PortraitCutoutProps {
   src: string;
   alt: string;
   monogram: string;
+  className?: string;
+  imgClassName?: string;
 }
 
 /**
@@ -11,7 +13,13 @@ interface PortraitCutoutProps {
  * perimeter flood-fill + soft edge feathering and subtle editorial duotone grading
  * so the real photograph integrates seamlessly onto the architectural grid.
  */
-export function PortraitCutout({ src, alt, monogram }: PortraitCutoutProps) {
+export function PortraitCutout({
+  src,
+  alt,
+  monogram,
+  className = '',
+  imgClassName = 'w-full max-w-[440px] max-h-[540px]',
+}: PortraitCutoutProps) {
   const [processedUrl, setProcessedUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -199,13 +207,13 @@ export function PortraitCutout({ src, alt, monogram }: PortraitCutoutProps) {
   }
 
   return (
-    <div className="relative flex items-end justify-center">
+    <div className={`relative flex items-end justify-center ${className}`}>
       <img
         src={processedUrl ?? src}
         alt={alt}
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className={`w-full max-w-[440px] max-h-[540px] object-contain object-bottom select-none transition-opacity duration-300 ${
+        className={`${imgClassName} object-contain object-bottom select-none transition-opacity duration-300 ${
           processedUrl ? 'opacity-100' : 'opacity-90 grayscale contrast-125'
         }`}
       />

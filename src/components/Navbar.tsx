@@ -217,8 +217,8 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       <header
         className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
           scrolled
-            ? 'bg-[#eefcf3]/95 dark:bg-[#101612]/95 backdrop-blur-md border-[#0f572a]/14 dark:border-[#86efac]/16'
-            : 'bg-[#eefcf3]/85 dark:bg-[#101612]/85 backdrop-blur-sm border-[#0f572a]/10 dark:border-[#86efac]/12'
+            ? 'bg-[#eefcf3]/[0.98] dark:bg-[#101612]/[0.98] border-[#0f572a]/14 dark:border-[#86efac]/16 shadow-sm'
+            : 'bg-[#eefcf3]/[0.94] dark:bg-[#101612]/[0.94] border-[#0f572a]/10 dark:border-[#86efac]/12'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-5 sm:px-10">

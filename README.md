@@ -1,4 +1,4 @@
-# Mosisa Shifera — Developer Portfolio
+# Mosisa Shifera — Developer Portfolio (`mosisa-portfolio`)
 
 Personal portfolio website for Mosisa Shifera (Computer Science student at Ambo University & aspiring Full-Stack Developer).
 
@@ -26,8 +26,16 @@ Copy `.env.example` to `.env` and configure optional values:
 - `CONTACT_TO_EMAIL`: Recipient inbox (`mosisashifera6@gmail.com`).
 - `CONTACT_FROM_EMAIL`: Verified sender address for Resend.
 
-## Deploying to Vercel
+## Deploying to Vercel as `mosisa-portfolio`
 
-1. Push this project to GitHub.
-2. Import the repository in Vercel (Vite + `/api/contact` serverless function are preconfigured in `vercel.json`).
-3. Add `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` in Vercel **Project Settings → Environment Variables**.
+### Option A: Via Vercel CLI
+```bash
+npm i -g vercel
+vercel --prod --name mosisa-portfolio
+```
+
+### Option B: Via GitHub + Vercel Dashboard
+1. Push this project to a GitHub repository named `mosisa-portfolio`.
+2. Import the repository at [vercel.com/new](https://vercel.com/new) and set the **Project Name** to `mosisa-portfolio`.
+3. `vercel.json` is already configured for Vite (`dist`) and `/api/contact`.
+4. Add `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` in Vercel **Project Settings → Environment Variables** if you want live contact form emails.

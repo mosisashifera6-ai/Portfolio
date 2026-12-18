@@ -11,7 +11,7 @@ import {
   Send,
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
-import { SectionReveal } from './MotionPrimitives';
+import { OutlineFillTitle, SectionReveal } from './MotionPrimitives';
 
 interface FormState {
   fullName: string;
@@ -144,20 +144,19 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="bg-halftone-dots border-t border-[#0f572a]/12 dark:border-[#86efac]/12 py-20 sm:py-28"
+      className="bg-halftone-dots relative -mt-6 rounded-t-[28px] sm:rounded-t-[36px] border-t border-[#0f572a]/16 dark:border-[#86efac]/18 pt-20 pb-28 sm:pt-28 sm:pb-36 shadow-[0_-18px_48px_rgba(0,0,0,0.12)]"
     >
       <div className="mx-auto max-w-[1160px] px-6 sm:px-10">
-        {/* Centered Giant Editorial Heading */}
-        <SectionReveal className="mx-auto max-w-[760px] text-center mb-16">
+        {/* Centered Giant Hollow-to-Solid Editorial Heading */}
+        <SectionReveal className="mx-auto max-w-[820px] text-center mb-16">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6c7e73] dark:text-[#7e9987]">
             Get In Touch
           </p>
-          <h2 className="mt-4 font-display text-[clamp(3.2rem,8vw,6rem)] font-extrabold uppercase leading-[0.94] tracking-[0.03em] text-[#0f572a] dark:text-[#86efac]">
-            Let&apos;s Build Something{' '}
-            <span className="italic text-[#485b4f] dark:text-[#c2d6c9]">
-              Great
-            </span>{' '}
-            Together
+          <h2 className="mt-4">
+            <OutlineFillTitle
+              text="LET'S GET IN TOUCH"
+              className="font-display text-[clamp(3.4rem,8.5vw,6.8rem)] font-extrabold uppercase leading-[0.88] tracking-[0.03em]"
+            />
           </h2>
           <p className="mx-auto mt-6 max-w-[480px] text-sm sm:text-[0.95rem] leading-[1.65] text-[#485b4f] dark:text-[#c2d6c9]">
             {portfolioData.contact.description}

@@ -5,6 +5,7 @@ import { Hero } from './components/Hero';
 import { MarqueeRibbon } from './components/MarqueeRibbon';
 import { About } from './components/About';
 import { ScrollProgress } from './components/ScrollProgress';
+import { WelcomeIntro } from './components/WelcomeIntro';
 import { useTheme } from './hooks/useTheme';
 
 const Skills = lazy(() =>
@@ -40,6 +41,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <WelcomeIntro />
       <div className="min-h-screen bg-[#eefcf3] text-[#16301f] dark:bg-[#101612] dark:text-[#f0fdf4]">
         <ScrollProgress />
 
@@ -53,7 +55,7 @@ export default function App() {
         <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
         <main id="main-content">
-          <Hero />
+          <Hero theme={theme} />
           <MarqueeRibbon items={MARQUEE_TOPICS} />
           <About />
           <Suspense fallback={<div className="py-16" aria-hidden="true" />}>
